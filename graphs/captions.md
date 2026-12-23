@@ -4,3 +4,7 @@
 - `A12_homes_and_roads_map.png`: Addresses (homes, businesses and other sites) and road length in each square.
 - `A13_raw_outage_map.png`: Squares at least half covered by a PSE outage shape at any time from Dec 20 noon to Dec 23, 1:10 AM. Sammamish 90%, Issaquah 57%, Bellevue 37%.
 - `B1_risk_map.png`: Guessed chance of losing power, each city predicted by a model trained on the other two. Made before scoring.
+- `B2_predicted_vs_actual.png`: Guessed risk beside the real outages, same color scale.
+- `B3_top_clues.png`: Which clues XGBoost leaned on most.
+- `B4_model_vs_guess.png`: Top 10% test for all four models in each hidden city.
+- `B5_calibration.png`: Guessed chance against how often it happened.
