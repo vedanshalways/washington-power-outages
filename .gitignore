@@ -12,3 +12,4 @@ data/processed/round3/practice/
 data/processed/round3/log_*
 data/processed/round4/table.parquet
 data/processed/round4/log_*
+catboost_info/

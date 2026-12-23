@@ -1,0 +1,46 @@
+# Predicting where storms cut the power near Seattle
+
+Can we tell which neighborhoods will lose power before a storm? We split 28 cities into 250 m squares, trained on older storms, and tested on later storms in cities the AI never trained on.
+
+![What the AI predicted and what really happened on December 20, 2026](graphs/B11_box_map.png)
+
+## Result
+
+Ranking score (ROC-AUC): 0.50 is a coin flip, 1.00 is perfect.
+
+| Method | Round 3: 4 hidden cities | Round 4: 7 new cities |
+|---|---|---|
+| Counting trees | 0.52 | 0.55 |
+| Past outages only | 0.72 | 0.65 |
+| **AI, forecast only** | **0.73** | **0.70** |
+
+Past outages are the best single clue. The AI tied with them in round 3 and beat them slightly in round 4. It cannot tell how big a storm will be. All scores, losses and limits are in [RESULTS.md](RESULTS.md).
+
+**This is a research project, not a safety tool.** It can't say that any tree, power line or home is safe.
+
+## What is here
+
+- `MODEL_RULES*.md`: the rules for each round, saved before scoring
+- `src/`: all the code
+- `data/processed/`: clues, saved guesses and scores for each square
+- `graphs/`: every map and chart
+- `tests/`: checks that hidden cities and storms never enter training
+
+Raw downloads, the outage shapes and the largest table are left out. The outage shapes belong to Puget Sound Energy and come from the public [pse-outages archive](https://github.com/richardsondev/pse-outages). Tests that need the missing files won't run without them.
+
+## Setup
+
+Python 3.14: `pip install -r requirements.txt`. Run scripts from the main folder. Set the environment variable `WP_ROUND` to `2`, `3` or `4` to make the `phase` scripts use that round's cities.
+
+| Round | Main scripts |
+|---|---|
+| 1 | `phase1_*.py`, `phase2_*.py`, `phase3_*.py`, `phase5_train.py`, `phase6_score.py` |
+| 2 | `round2.py` |
+| 3 | `r3_storms.py`, `r3_events.py`, `r3_shapes.py`, `r3_weather.py`, `r3_hrrr.py`, `r3_static.py`, `r3_table.py`, `r3_practice*.py`, `r3_final.py` |
+| 4 | `r4_new_cities.py`, `r4_equal_picks.py` |
+
+There is no single command that rebuilds everything.
+
+## Credits
+
+Outages: Puget Sound Energy, through the pse-outages archive. Trees, addresses and borders: King County. Elevation: USGS 3DEP. Roads: OpenStreetMap contributors. Forecasts: NOAA HRRR. Weather near storm time: Open-Meteo.com (CC BY 4.0). TabPFN v2: Built with PriorLabs-TabPFN. Claude helped with research, writing and code.
