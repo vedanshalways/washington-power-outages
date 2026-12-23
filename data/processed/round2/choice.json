@@ -1,0 +1,34 @@
+{
+ "winner": "xgb4|noweather",
+ "practice_auc": {
+  "logistic|all": 0.5958655457548286,
+  "logistic|noweather": 0.5437641765901574,
+  "tabpfn|all": 0.6881802898671404,
+  "tabpfn|noweather": 0.708818567090763,
+  "xgb2|all": 0.6827889784166932,
+  "xgb2|noweather": 0.7046881551502114,
+  "xgb4|all": 0.7114766855758416,
+  "xgb4|noweather": 0.7252413297702291
+ },
+ "simple_guess_practice_auc": 0.5477670942451243,
+ "slope": 0.6924055521390644,
+ "shift": -0.028260247678937426,
+ "trained_on": [
+  "Bellevue",
+  "Black Diamond",
+  "Covington",
+  "Issaquah",
+  "Kenmore",
+  "Kirkland",
+  "Mercer Island",
+  "Newcastle",
+  "Sammamish",
+  "Snoqualmie"
+ ],
+ "hidden": [
+  "Bothell",
+  "Maple Valley",
+  "Redmond",
+  "Woodinville"
+ ]
+}

@@ -12,12 +12,25 @@ from phase2_grid import borders
 B = borders(); X0, Y0, X1, Y1 = [int(v) for v in B.total_bounds + np.array([-300, -300, 300, 300])]
 X0, Y0, X1, Y1 = X0 // 10 * 10, Y0 // 10 * 10, X1 // 10 * 10 + 10, Y1 // 10 * 10 + 10
 
-def hills():
-    r = requests.get("https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage", params=dict(
-        bbox=f"{X0},{Y0},{X1},{Y1}", bboxSR=CRS, imageSR=CRS, size=f"{(X1-X0)//10},{(Y1-Y0)//10}", format="tiff",
-        pixelType="F32", interpolation="RSP_BilinearInterpolation", f="image"), timeout=110)
-    r.raise_for_status(); assert r.content[:2] in (b"II", b"MM"), r.text[:300]
-    (RAW / "usgs_3dep_10m.tif").write_bytes(r.content); print("hills", len(r.content))
+def hills(step=15000):
+    """Asked for in 15 km tiles, then joined: one big request makes the server fail."""
+    import rasterio
+    from rasterio.io import MemoryFile
+    from rasterio.merge import merge
+    def get(b):
+        for n in range(4):
+            r = requests.get("https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage", params=dict(
+                bbox=",".join(map(str, b)), bboxSR=CRS, imageSR=CRS, size=f"{(b[2]-b[0])//10},{(b[3]-b[1])//10}", format="tiff",
+                pixelType="F32", interpolation="RSP_BilinearInterpolation", f="image"), timeout=110)
+            if r.ok and r.content[:2] in (b"II", b"MM"): return r.content
+            time.sleep(5 * 2 ** n)
+        raise RuntimeError(f"hills tile {b}: {r.status_code}")
+    tiles = [(x, y, min(x + step, X1), min(y + step, Y1)) for x in range(X0, X1, step) for y in range(Y0, Y1, step)]
+    with ThreadPoolExecutor(3) as ex: mem = [MemoryFile(c) for c in ex.map(get, tiles)]
+    files = [f.open() for f in mem]      # keep mem alive until merged
+    z, t = merge(files, bounds=(X0, Y0, X1, Y1), res=10); m = files[0].meta | dict(driver="GTiff", height=z.shape[1], width=z.shape[2], transform=t)
+    with rasterio.open(RAW / "usgs_3dep_10m.tif", "w", **m) as o: o.write(z)
+    print("hills", len(tiles), "tiles", z.shape)
 
 def homes():
     U = f"{SERVICES}/ADDRESS_POINT_642/FeatureServer"
