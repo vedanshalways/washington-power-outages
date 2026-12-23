@@ -47,6 +47,8 @@ def roads():
 def forecast():
     t = Transformer.from_crs(CRS, 4326, always_xy=True)
     pts = [t.transform(x, y) for x in np.arange(X0 - 3000, X1 + 3001, 1500) for y in np.arange(Y0 - 3000, Y1 + 3001, 1500)]
+    near = B.to_crs(4326).union_all().buffer(.045); from shapely.geometry import Point
+    pts = [p for p in pts if near.contains(Point(p))]
     base = dict(hourly="snowfall,precipitation,temperature_2m,wind_gusts_10m", models="gfs_hrrr", timezone="America/Los_Angeles")
     for name, url, extra in [
         ("forecast_hrrr_run_dec20_12utc", "https://single-runs-api.open-meteo.com/v1/forecast", dict(run="2026-12-20T12:00", forecast_days=2)),
@@ -57,7 +59,7 @@ def forecast():
             r = requests.get(url, params={**base, **extra, "latitude": ",".join(f"{p[1]:.4f}" for p in c), "longitude": ",".join(f"{p[0]:.4f}" for p in c),
                 "elevation": ",".join(["nan"] * len(c))}, timeout=100)
             assert r.ok, r.text[:400]
-            out += r.json(); time.sleep(3)
+            out += r.json(); time.sleep(6)
         cells = {(d["latitude"], d["longitude"]): d for d in out}
         (RAW / f"{name}.json").write_text(json.dumps(list(cells.values()))); print(name, len(pts), "points ->", len(cells), "forecast cells")
 

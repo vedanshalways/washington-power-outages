@@ -9,7 +9,7 @@ from config import *
 from phase2_grid import borders
 ES = {"Hora de inicio": "Start time", "Clientes afectados": "Customers impacted", "Estado": "Status", "Causa": "Cause",
       "Última actualización": "Last update", "Tiempo estimado de restauración": "Est. restoration time", "ID de interrupción": "Outage ID"}
-REPO = RAW / "pse_outages.git"
+REPO = OUTAGE_REPO
 
 def git(*a):
     return subprocess.run(["git", "-C", str(REPO), *a], capture_output=True, check=True).stdout
