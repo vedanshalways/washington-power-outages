@@ -2,6 +2,21 @@
 
 **Best finding: squares that lost power often before tend to lose it again. An AI that added weather forecasts to that history did about the same as the history alone in round 3, and a little better in seven new cities in round 4.**
 
+## Round 5: far from Seattle (the same AI, not retuned)
+
+18 cities in 5 areas outside King County, 8,381 squares, the same 9 storms. Average ranking score over the 5 areas:
+
+| Method | Score |
+|---|---|
+| Tree cover | 0.53 |
+| Past outages | 0.61 |
+| **AI, forecast only** | **0.61 (range 0.54 to 0.67)** |
+
+- **Not a win by our rule.** It beat tree cover by 0.08 (0.01 to 0.14) and tied with past outages (-0.04 to 0.03).
+- **By area (AI / past outages):** Pierce 0.70 / 0.66, Thurston 0.65 / 0.67, Kitsap 0.63 / 0.68, Whatcom 0.55 / 0.55, Skagit and Island 0.49 / 0.50.
+- Tree and address clues were blank there, storms were picked from King County totals, and Whatcom had only 3 storms to score.
+- Utah, Idaho, Wyoming and Northern California were left out: those archives give a dot per outage, not the area that went dark.
+
 ## Round 4: the finished AI on seven brand-new cities
 The round 3 forecast-only AI, not retuned, on Renton, Medina, Clyde Hill, Yarrow Point, Hunts Point, Algona and Pacific. Rules (`MODEL_RULES_ROUND4.md`) and guesses were saved before scoring. Average ranking score over the 7 storms large enough to score:
 

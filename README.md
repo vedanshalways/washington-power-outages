@@ -8,13 +8,13 @@ Can we tell which neighborhoods will lose power before a storm? We split 28 citi
 
 Ranking score (ROC-AUC): 0.50 is a coin flip, 1.00 is perfect.
 
-| Method | Round 3: 4 hidden cities | Round 4: 7 new cities |
-|---|---|---|
-| Counting trees | 0.52 | 0.55 |
-| Past outages only | 0.72 | 0.65 |
-| **AI, forecast only** | **0.73** | **0.70** |
+| Method | Round 3: 4 hidden cities | Round 4: 7 new cities | Round 5: 18 cities far from Seattle |
+|---|---|---|---|
+| Trees | 0.52 | 0.55 | 0.53 |
+| Past outages only | 0.72 | 0.65 | 0.61 |
+| **AI, forecast only** | **0.73** | **0.70** | **0.61** |
 
-Past outages are the best single clue. The AI tied with them in round 3 and beat them slightly in round 4. It cannot tell how big a storm will be. All scores, losses and limits are in [RESULTS.md](RESULTS.md).
+Past outages are the best single clue. The AI tied with them in round 3 and beat them slightly in round 4 and tied again in round 5. It cannot tell how big a storm will be. All scores, losses and limits are in [RESULTS.md](RESULTS.md).
 
 **This is a research project, not a safety tool.** It can't say that any tree, power line or home is safe.
 
@@ -38,9 +38,10 @@ Python 3.14: `pip install -r requirements.txt`. Run scripts from the main folder
 | 2 | `round2.py` |
 | 3 | `r3_storms.py`, `r3_events.py`, `r3_shapes.py`, `r3_weather.py`, `r3_hrrr.py`, `r3_static.py`, `r3_table.py`, `r3_practice*.py`, `r3_final.py` |
 | 4 | `r4_new_cities.py`, `r4_equal_picks.py` |
+| 5 | `r5_download.py`, `r5_far.py` |
 
 There is no single command that rebuilds everything.
 
 ## Credits
 
-Outages: Puget Sound Energy, through the pse-outages archive. Trees, addresses and borders: King County. Elevation: USGS 3DEP. Roads: OpenStreetMap contributors. Forecasts: NOAA HRRR. Weather near storm time: Open-Meteo.com (CC BY 4.0). TabPFN v2: Built with PriorLabs-TabPFN. Claude helped with research, writing and code.
+Outages: Puget Sound Energy, through the pse-outages archive. Trees, addresses and borders: King County. Elevation: USGS 3DEP. City borders outside King County: U.S. Census Bureau. Tree cover outside King County: NLCD (MRLC). Roads: OpenStreetMap contributors. Forecasts: NOAA HRRR. Weather near storm time: Open-Meteo.com (CC BY 4.0). TabPFN v2: Built with PriorLabs-TabPFN. Claude helped with research, writing and code.

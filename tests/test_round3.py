@@ -30,3 +30,13 @@ def test_new_cities_were_never_trained_on():
     from config import NEW_CITIES
     o = pd.read_parquet(R / "data/processed/round4/predictions.parquet"); assert set(o.city) == set(NEW_CITIES) and (o.storm >= "2025-10-01").all() and not o.duplicated(["cell_id", "storm"]).any()
     if (P / "table.parquet").exists(): assert not set(pd.read_parquet(P / "table.parquet", columns=["city"]).city) & set(NEW_CITIES)
+def test_far_places_were_never_trained_on():
+    from r5_download import AREAS
+    o = pd.read_parquet(R / "data/processed/round5/predictions.parquet"); assert set(o.city) == {c for v in AREAS.values() for c in v} and (o.night >= "2025-10-01").all() and not o.duplicated(["cell_id", "night"]).any() and "lost_power" not in o
+    if (P / "table.parquet").exists(): assert not set(pd.read_parquet(P / "table.parquet", columns=["city"]).city) & set(o.city)
+def test_far_forecasts_were_made_before_the_storm():
+    from r3_events import events
+    if not (R / "data/raw/round5/hrrr").exists(): pytest.skip("no raw data")
+    import os; os.chdir(R)
+    for e in events().itertuples():
+        if e.hidden: assert pd.Timestamp(str(np.load(R / f"data/raw/round5/hrrr/{e.storm}.npz")["run"]), tz="UTC") <= e.start
