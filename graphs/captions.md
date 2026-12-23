@@ -8,3 +8,6 @@
 - `B3_top_clues.png`: Which clues XGBoost leaned on most.
 - `B4_model_vs_guess.png`: Top 10% test for all four models in each hidden city.
 - `B5_calibration.png`: Guessed chance against how often it happened.
+
+- **B6:** Round 2 guess against what happened in four hidden cities.
+- **B7:** Round 2 top 10% test: random picking, simple guess and AI.

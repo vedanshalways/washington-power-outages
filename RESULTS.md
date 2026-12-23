@@ -1,5 +1,30 @@
 # Results
 
+**Round 2, the improved AI, beat the simple guess in all four cities it had never seen. Its lead on our main score was large, but narrowly missed the pass mark we set beforehand.**
+
+## Round 2 (after seeing round 1's scores)
+Round 1 (below) worked in only one city of three. So we trained on 10 cities instead of 2, added clues about the area around each square, and tested once on 4 fresh cities picked by random draw. The rules (`MODEL_RULES_ROUND2.md`) and the guesses were saved before scoring. The winner in practice was XGBoost without weather clues.
+
+**Of the 10% of squares each method called riskiest, how many really lost power?**
+
+| Hidden city | Random picking | Simple guess | AI | Ranking score (ROC-AUC): simple | AI |
+|---|---|---|---|---|---|
+| Bothell | 42% | 62% | **97%** | 0.67 | 0.85 |
+| Maple Valley | 12% | 14% | **62%** | 0.50 | 0.91 |
+| Redmond | 24% | 18% | **65%** | 0.53 | 0.66 |
+| Woodinville | 54% | 26% | 33% | 0.47 | 0.58 |
+| Average | 33% | 30% | **64%** | 0.54 | 0.75 |
+
+For the ranking score, 0.50 is a coin flip and 1.00 is perfect.
+
+- **Pass mark:** the AI's lead on the average ranking score was +0.21, with a 95% range of -0.004 to +0.27. We had said the range must stay above zero, so by our own rule this is not a confirmed win. The leads on the other three scores had ranges that favored the AI: top 10% (+0.13 to +0.49), PR-AUC (+0.10 to +0.34) and Brier (-0.09 to -0.05, lower is better).
+- **Weak spot:** in Woodinville, the squares the AI called riskiest lost power less often than random picking.
+- **Percentages:** closer than round 1, still off. Average guess against reality: Bothell 47% and 42%, Maple Valley 22% and 12%, Redmond 37% and 24%, Woodinville 57% and 54%.
+- **Check made after scoring:** some hidden cities touch training cities, so one outage can cross the border. Using only squares more than 2 km from any training city, the ranking score was Bothell 0.89, Maple Valley 0.97, Redmond 0.57, Woodinville 0.48. So Redmond and Woodinville are weak away from the border.
+- It is still one storm.
+
+# Round 1
+
 **Did the AI beat the simple guess "more trees means more outages"? In Issaquah, yes. Across all three cities, no.**
 
 ## What we asked

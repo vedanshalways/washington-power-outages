@@ -92,7 +92,7 @@ def score():
     print(T.round(2).to_string()); print(avg.round(3).to_string())
     for k in ("roc_auc", "top10", "pr_auc", "brier"):
         x = B[("ai", k)] - B[("simple", k)]; lo, hi = x.quantile([.025, .975]); l2, h2 = B[("ai", k)].quantile([.025, .975])
-        print(f"{k:8} AI {avg.loc['ai', k]:.3f} ({l2:.2f} to {h2:.2f})  minus simple {avg.loc['ai', k]-avg.loc['simple', k]:+.3f} ({lo:+.2f} to {hi:+.2f})")
+        print(f"{k:8} AI {avg.loc['ai', k]:.3f} ({l2:.2f} to {h2:.2f})  minus simple {avg.loc['ai', k]-avg.loc['simple', k]:+.3f} ({lo:+.4f} to {hi:+.4f})")
     T.to_csv(P2 / "scores.csv")
 
 if __name__ == "__main__":
