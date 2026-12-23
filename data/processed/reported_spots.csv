@@ -1,0 +1,9 @@
+city,place,type,reported,report_time,lat,lon,precision,source,cell_id
+Sammamish,"228th Ave SE, SE 4th St to the south end",outage,"Power restored, signals working again",2026-12-22 17:00,47.60551,-122.03555,north end of a long stretch,https://www.sammamish.us/news/snow-updates-for-december-2026/,Sammamish_2289_21091
+Issaquah,"Squak Mountain, street not named",outage,Some homes still out; trees and lines down,2026-12-22 18:00,,,"neighborhood only, no point given",https://www.fox13seattle.com/news/issaquah-outages-downed-trees-christmas,
+Sammamish,SE Duthie Hill Rd and SE Issaquah-Beaver Lake Rd,line_down,Trees took out lines and a signal,2026-12-21 16:25,47.57543,-121.98805,intersection,https://komonews.com/news/local/sammamish-power-outages-leave-thousands-in-the-dark-some-could-be-out-multiple-days-puget-sound-energy,Sammamish_2304_21078
+Sammamish,SE 32nd St by Beaver Lake Middle School,line_low,"Low wires, raised by crews",2026-12-22 17:00,47.5793,-122.0052,school location,https://www.sammamish.us/news/snow-updates-for-december-2026/,Sammamish_2299_21080
+Bellevue,"Coal Creek Pkwy, Forest Dr to SE 66th St",line_down,Pole and lines down across the road,2026-12-22 morning,47.55714,-122.16582,north end of the stretch,https://bellevuewa.gov/city-news/snowstorm-12-20-26,Bellevue_2251_21069
+Bellevue,132nd/134th Ave NE at NE 40th St,line_down,Tree and lines blocking the road,2026-12-22 morning,47.6461,-122.16306,intersection,https://bellevuewa.gov/city-news/snowstorm-12-20-26,Bellevue_2251_21109
+Bellevue,"W Lake Sammamish Pkwy NE, NE 24th St to Northup Way",line_down,Tree and lines blocking the road,2026-12-22 morning,47.63111,-122.08845,north end of the stretch,https://bellevuewa.gov/city-news/snowstorm-12-20-26,
+Bellevue,"Lakemont Blvd, SE Newport Way to 171st Ave SE",tree_down,Closed while crews removed trees,2026-12-21 morning,47.56304,-122.09912,east end of the stretch,https://bellevuewa.gov/city-news/snowstorm-12-20-26,Bellevue_2271_21072

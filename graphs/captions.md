@@ -1,0 +1,5 @@
+- `A9_tall_tree_map.png`: Trees 100 ft or taller per square km. Issaquah averages about 3,800, Sammamish 2,400 and Bellevue 1,800 (city areas include some lake). Shows trees, not outages.
+- `A10_slope_map.png`: Average steepness of each square.
+- `A11_snow_model_vs_measured.png`: Forecast made before the storm against snow people reported.
+- `A12_homes_and_roads_map.png`: Addresses (homes, businesses and other sites) and road length in each square.
+- `A13_raw_outage_map.png`: Squares at least half covered by a PSE outage shape at any time from Dec 20 noon to Dec 23, 1:10 AM. Sammamish 90%, Issaquah 57%, Bellevue 37%.
