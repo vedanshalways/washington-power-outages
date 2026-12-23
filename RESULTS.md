@@ -14,6 +14,7 @@ The round 3 forecast-only AI, not retuned, on Renton, Medina, Clyde Hill, Yarrow
 - The AI beat both simple guesses: +0.05 over past outages (range +0.02 to +0.09) and more over tree count (range +0.05 to +0.22).
 - Top 10% test: 27% lost power for the AI, 23% for past outages, 12% for tree count, 13% at random.
 - December 20, 2026: 0.76. In Renton, 82 of the AI's 107 riskiest squares lost power (77%; 39% of all Renton squares did).
+- Equal picks (each method picks as many squares as really went out; `src/r4_equal_picks.py`): on December 20 the AI got 272 of 482 right (56%), past outages 249 (52%), tree count 161 (33%), random about 166 (34%). Average of 7 storms: 25%, 21%, 12%, 13%. This comparison was added after the scores were seen.
 - **It cannot tell how big a storm will be.** It expected about 113 Renton squares out on December 20, and 422 went out.
 - **Limits:** the cities are new, but these storms had already been scored in other cities, and this AI was chosen partly because it did best there. Three quarters of the squares are in Renton. A small part of Renton may use Seattle City Light, whose outages would not show here.
 - City by city numbers: `data/processed/round4/city_tables.csv`.
