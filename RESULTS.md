@@ -2,6 +2,19 @@
 
 **Best finding: squares that lost power often before tend to lose it again. An AI that added weather forecasts to that history did about the same as the history alone in round 3, and a little better in seven new cities in round 4.**
 
+## A mistake found after scoring
+
+Two of the forecast-only AI's 25 past-outage clues (`h_storm_share_similar` and its 1 km version) picked similar old storms using weather recorded close to storm time. That broke our rule that this AI only uses facts known before the storm. Retrained without them, same settings (`src/check_forecast_only.py`):
+
+| Test | Past outages | AI as first scored | AI without the two clues |
+|---|---|---|---|
+| Round 3, hidden cities | 0.72 | 0.73 | 0.74 |
+| Round 3, training cities | 0.66 | 0.66 | 0.67 |
+| Round 4 | 0.65 | 0.70 | 0.69 (lead over past outages 0.01 to 0.09) |
+| Round 5 | 0.61 | 0.61 | 0.60 |
+
+No win or tie changed. On December 20 in the round 4 cities, 264 of 482 picks were right instead of 272. The scores below are the first ones, because those guesses were saved before grading. This check was made after the answers were known.
+
 ## Round 5: far from Seattle (the same AI, not retuned)
 
 18 cities in 5 areas outside King County, 8,381 squares, the same 9 storms. Average ranking score over the 5 areas:
