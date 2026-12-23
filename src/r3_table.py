@@ -6,7 +6,7 @@ from scipy.spatial import cKDTree
 from rasterio.features import rasterize
 from rasterio.transform import from_origin
 from r3_events import events
-P = "data/processed/"; OUT = P + "round3/"
+P = "data/processed/"; OUT = P + "round3/"; SHAPES = OUT + "all_shapes.parquet"; FX = "data/raw/round3/hrrr/"
 KEEP = ["cell_id", "city", "col", "row", "area_km2", "trees", "trees_50ft", "trees_100ft", "conifer_share", "height_mean_ft", "trees_100ft_per_km2", "elev_mean_ft", "elev_max_ft",
         "slope_mean_deg", "slope_max_deg", "addresses_per_km2", "road_km_per_km2", "geometry"]
 def static(dirs=("", "round2/", "round3/")):
@@ -32,7 +32,7 @@ def forecast(f, e):
     """Forecast made before the storm (NOAA HRRR, 3 km, next 36 hours), read at each square's middle."""
     from scipy.ndimage import map_coordinates
     from pyproj import Transformer
-    z = np.load(f"data/raw/round3/hrrr/{e.storm.replace(chr(32), chr(95))}.npz"); assert pd.Timestamp(str(z["run"]), tz="UTC") <= e.start.tz_convert("UTC")
+    z = np.load(f"{FX}{e.storm.replace(chr(32), chr(95))}.npz"); assert pd.Timestamp(str(z["run"]), tz="UTC") <= e.start.tz_convert("UTC")
     c = f.geometry.centroid; x, y = Transformer.from_crs(32610, str(z["crs"]), always_xy=True).transform(c.x.values, c.y.values); a, _, x0, _, d, y0 = z["transform"]; rc = np.array([(y - y0) / d - .5, (x - x0) / a - .5])
     at = lambda g: map_coordinates(g, rc, order=1, mode="nearest"); G = np.stack([at(z[k]) for k in sorted(z.files) if k.startswith("gust_")]); T = np.stack([at(z[k]) for k in sorted(z.files) if k.startswith("t_")])
     U = np.stack([at(z[k]) for k in sorted(z.files) if k.startswith("u_")]); V = np.stack([at(z[k]) for k in sorted(z.files) if k.startswith("v_")]); w = np.hypot(U, V); i = w.argmax(0); j = np.arange(len(x)); m = np.maximum(w[i, j], .1)
@@ -54,7 +54,7 @@ def small_days(lo=1500):
     d = pd.DataFrame(dict(start=m.index, end=m.index + pd.Timedelta("24h"), peak=m.values)); E = events(); keep = [not ((E.start < r.end) & (E.end > r.start)).any() for r in d.itertuples()]; d = d[keep].reset_index(drop=True)
     d["storm"] = "day " + d.start.dt.strftime("%Y-%m-%d"); d["hidden"] = False; return d
 def build(extra=False, dirs=("", "round2/", "round3/"), out=None):
-    f = static(dirs); s = gpd.read_parquet(OUT + "all_shapes.parquet").sort_values("t0").reset_index(drop=True); E = events()
+    f = static(dirs); s = gpd.read_parquet(SHAPES).sort_values("t0").reset_index(drop=True); E = events()
     if extra: E = pd.concat([E.assign(big=True), small_days().assign(big=False)]).sort_values('start', key=lambda c: pd.to_datetime(c, utc=True)).reset_index(drop=True)
     else: E['big'] = True
     s = s[~s.cause.str.contains("scheduled|programad|planned", case=False, na=False)].reset_index(drop=True)   # planned work is not a storm outage

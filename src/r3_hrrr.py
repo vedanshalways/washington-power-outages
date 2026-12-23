@@ -7,7 +7,7 @@ from rasterio.io import MemoryFile
 from rasterio.windows import from_bounds
 from rasterio.warp import transform_bounds
 from r3_events import events
-OUT = "data/raw/round3/hrrr"; BASE = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com"; HOURS = 36; S = requests.Session(); S.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=20))
+OUT = "data/raw/round3/hrrr"; BASE = "https://noaa-hrrr-bdp-pds.s3.amazonaws.com"; HOURS = 36; BOX = (-122.55, 47.12, -121.55, 47.88); S = requests.Session(); S.mount("https://", requests.adapters.HTTPAdapter(pool_maxsize=20))
 def get(url, **h):
     for n in range(5):
         try:
@@ -24,7 +24,7 @@ def field(run, fh, pat):
     if i is None: return None
     a = int(L[i][1]); b = next((int(l[1]) - 1 for l in L[i+1:] if int(l[1]) > a), ""); d = get(u, Range=f"bytes={a}-{b}")
     with MemoryFile(d, ext=".grib2") as m, m.open() as r:
-        w = from_bounds(*transform_bounds(4326, r.crs, -122.55, 47.12, -121.55, 47.88), r.transform).round_offsets().round_lengths(); return r.read(1, window=w).astype("f4"), r.window_transform(w), r.crs.to_wkt()
+        w = from_bounds(*transform_bounds(4326, r.crs, *BOX), r.transform).round_offsets().round_lengths(); return r.read(1, window=w).astype("f4"), r.window_transform(w), r.crs.to_wkt()
 def jobs():
     J = [("gust", h, r"^GUST:surface") for h in range(1, HOURS + 1)] + [(k, h, p) for h in range(2, HOURS + 1, 2) for k, p in (("u", r"^UGRD:10 m above"), ("v", r"^VGRD:10 m above"))]
     J += [("t", h, r"^TMP:2 m above") for h in range(3, HOURS + 1, 3)] + [("rain", HOURS, rf"^APCP:surface:0-(\d+ )?"), ("snow", HOURS, r"^ASNOW:surface:0-"), ("snowwater", HOURS, r"^WEASD:surface:0-"), ("soil", 1, r"^MSTAV"), ("snowdepth0", 1, r"^SNOD:surface")]
