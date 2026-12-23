@@ -1,0 +1,23 @@
+{
+ "hidden": "Issaquah",
+ "trained_on": [
+  "Bellevue",
+  "Sammamish"
+ ],
+ "squares": 2426,
+ "blocks": 60,
+ "xgb_params": {
+  "max_depth": 2,
+  "n_estimators": 150,
+  "min_child_weight": 10,
+  "reg_lambda": 5
+ },
+ "log_loss": {
+  "always_average": 0.6827038001601932,
+  "simple_guess": 0.6746062120688865,
+  "logistic": 0.6157399439859587,
+  "xgboost": 0.4426277512673232,
+  "tabpfn": 0.4956990771136012
+ },
+ "winner": "xgboost"
+}
