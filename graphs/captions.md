@@ -14,3 +14,4 @@
 - **B8:** Round 3 average ranking score on hidden storms, by method.
 - **B9:** December 20, 2026 storm in four cities never studied: AI ranking (forecast only) and what happened.
 - **B10:** Renton, December 20, 2026: AI risk ranking (forecast only) and what happened. Renton was never used for training.
+- **B11:** December 20, 2026 in seven cities never used for training: boxes the AI pointed to, boxes that lost power, and where they match. The AI was given the same number of boxes as really lost power (482).
