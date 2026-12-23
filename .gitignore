@@ -13,3 +13,6 @@ data/processed/round3/log_*
 data/processed/round4/table.parquet
 data/processed/round4/log_*
 catboost_info/
+data/processed/round5/all_shapes.parquet
+data/processed/round5/table.parquet
+data/processed/round5/log_*
