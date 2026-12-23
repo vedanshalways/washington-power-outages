@@ -11,6 +11,12 @@ MORE_CITIES = ["Black Diamond", "Bothell", "Covington", "Kenmore", "Kirkland", "
                "Newcastle", "Redmond", "Snoqualmie", "Woodinville"]
 import random as _r
 FRESH_TEST = sorted(_r.Random(2026).sample(MORE_CITIES, 4))
+# Round 3: seven more PSE cities. Four are hidden for every storm (random draw, seed 2027).
+SOUTH_CITIES = ["Auburn", "Carnation", "Des Moines", "Duvall", "Enumclaw", "Federal Way", "Kent"]
+HIDDEN3 = sorted(_r.Random(2027).sample(SOUTH_CITIES, 4))
+FIRST_HIDDEN_STORM = "2025-10-01"          # every storm from here on is hidden
+if os.environ.get("WP_ROUND") == "3":
+    CITIES, RAW, PROC = SOUTH_CITIES, RAW / "round3", PROC / "round3"
 if os.environ.get("WP_ROUND") == "2":      # same scripts, new cities, separate folders
     CITIES, RAW, PROC = MORE_CITIES, RAW / "round2", PROC / "round2"
 SERVICES = "https://services.arcgis.com/Ej0PsM5Aw677QF1W/ArcGIS/rest/services"

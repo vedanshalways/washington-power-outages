@@ -5,3 +5,4 @@ data/raw/
 data/processed/outages_all_shapes.parquet
 data/processed/round2/outages_all_shapes.parquet
 data/processed/round2/log_*
+.venv-gpu/
