@@ -6,3 +6,7 @@ data/processed/outages_all_shapes.parquet
 data/processed/round2/outages_all_shapes.parquet
 data/processed/round2/log_*
 .venv-gpu/
+data/processed/round3/table*.parquet
+data/processed/round3/all_shapes.parquet
+data/processed/round3/practice/
+data/processed/round3/log_*

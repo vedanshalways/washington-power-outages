@@ -15,3 +15,12 @@
 - **A win** means beating both simple guesses in test 1, with the 95% range of each lead above zero (resampling storms and 2 km blocks).
 - **Already seen:** the December 20, 2026 storm in 14 cities, from rounds 1 and 2. Results are shown with and without that storm.
 - The result is reported even if it is worse.
+
+## Locked choices (added after practice, before any hidden score)
+
+- **Main AI:** logistic regression on past-outage clues and storm weather, ranked inside each storm (practice ROC-AUC 0.666; best simple guess 0.636). It uses weather recorded close to storm time, so it answers "given this weather, where does the power go out?"
+- **Forecast-only AI:** average rank of the same model on real pre-storm NOAA forecasts, a small XGBoost, and the past-outage count (practice 0.647).
+- **Simple guess 2** is the number of past outages per year, because it did better in practice than the number of past storms (0.636 against 0.613). Using the stronger one makes the test harder.
+- **Tried and not chosen:** XGBoost of several depths, XGBoost ranking, CatBoost, extra-trees forest, small neural network, TabPFN v2, 235 ordinary outage days as extra examples, likely-shared-line clues, tree and land clues.
+- About 100 versions were compared on 17 practice storms, so the practice scores are probably a little too good.
+- Percentages are set using practice guesses only.
