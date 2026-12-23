@@ -13,3 +13,4 @@
 - **B7:** Round 2 top 10% test: random picking, simple guess and AI.
 - **B8:** Round 3 average ranking score on hidden storms, by method.
 - **B9:** December 20, 2026 storm in four cities never studied: AI ranking (forecast only) and what happened.
+- **B10:** Renton, December 20, 2026: AI risk ranking (forecast only) and what happened. Renton was never used for training.

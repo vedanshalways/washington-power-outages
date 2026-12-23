@@ -1,6 +1,22 @@
 # Results
 
-**Best finding: squares that lost power often before tend to lose it again. An AI that added weather forecasts to that history did about the same as the history alone.**
+**Best finding: squares that lost power often before tend to lose it again. An AI that added weather forecasts to that history did about the same as the history alone in round 3, and a little better in seven new cities in round 4.**
+
+## Round 4: the finished AI on seven brand-new cities
+The round 3 forecast-only AI, not retuned, on Renton, Medina, Clyde Hill, Yarrow Point, Hunts Point, Algona and Pacific. Rules (`MODEL_RULES_ROUND4.md`) and guesses were saved before scoring. Average ranking score over the 7 storms large enough to score:
+
+| Method | Score |
+|---|---|
+| Tree count only | 0.55 |
+| Past outages only | 0.65 |
+| AI, forecast only | **0.70** (range 0.62 to 0.78) |
+
+- The AI beat both simple guesses: +0.05 over past outages (range +0.02 to +0.09) and more over tree count (range +0.05 to +0.22).
+- Top 10% test: 27% lost power for the AI, 23% for past outages, 12% for tree count, 13% at random.
+- December 20, 2026: 0.76. In Renton, 82 of the AI's 107 riskiest squares lost power (77%; 39% of all Renton squares did).
+- **It cannot tell how big a storm will be.** It expected about 113 Renton squares out on December 20, and 422 went out.
+- **Limits:** the cities are new, but these storms had already been scored in other cities, and this AI was chosen partly because it did best there. Three quarters of the squares are in Renton. A small part of Renton may use Seattle City Light, whose outages would not show here.
+- City by city numbers: `data/processed/round4/city_tables.csv`.
 
 ## Round 3: 45 storms, 21 cities
 Rounds 1 and 2 (below) studied one storm. The public outage archive goes back to March 2021, so round 3 learned from older storms and was tested one time on 9 storms from October 2025 on. Four cities (Auburn, Duvall, Enumclaw, Kent) were never used for learning. Rules (`MODEL_RULES_ROUND3.md`) and guesses were saved before scoring.

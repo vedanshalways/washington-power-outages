@@ -26,3 +26,7 @@ def test_past_outage_count_matches_a_fresh_count():
     for c in t[t.cell_id.isin(g.index) & (t.storm == "2025-10-25")].cell_id.sample(5, random_state=1):
         h = s[s.intersects(g.geometry[c].representative_point())].groupby("id").t1.max(); want = (h < T).sum() / ((T - s.t0.min()) / 31557600)
         assert abs(t[(t.cell_id == c) & (t.storm == "2025-10-25")].h_outages_yr.iloc[0] - want) < .01
+def test_new_cities_were_never_trained_on():
+    from config import NEW_CITIES
+    o = pd.read_parquet(R / "data/processed/round4/predictions.parquet"); assert set(o.city) == set(NEW_CITIES) and (o.storm >= "2025-10-01").all() and not o.duplicated(["cell_id", "storm"]).any()
+    if (P / "table.parquet").exists(): assert not set(pd.read_parquet(P / "table.parquet", columns=["city"]).city) & set(NEW_CITIES)
