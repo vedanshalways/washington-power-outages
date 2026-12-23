@@ -9,8 +9,8 @@ from r3_events import events
 P = "data/processed/"; OUT = P + "round3/"
 KEEP = ["cell_id", "city", "col", "row", "area_km2", "trees", "trees_50ft", "trees_100ft", "conifer_share", "height_mean_ft", "trees_100ft_per_km2", "elev_mean_ft", "elev_max_ft",
         "slope_mean_deg", "slope_max_deg", "addresses_per_km2", "road_km_per_km2", "geometry"]
-def static():
-    f = pd.concat([gpd.read_parquet(P + d + "features.parquet").query("usable")[KEEP] for d in ("", "round2/", "round3/")], ignore_index=True); assert f.cell_id.is_unique
+def static(dirs=("", "round2/", "round3/")):
+    f = pd.concat([gpd.read_parquet(P + d + "features.parquet").query("usable")[KEEP] for d in dirs], ignore_index=True); assert f.cell_id.is_unique
     f["trees_per_km2"] = f.trees / f.area_km2; f["trees_50ft_per_km2"] = f.trees_50ft / f.area_km2; f = f.drop(columns=["trees", "trees_50ft", "trees_100ft"])
     for r in (1000, 3000):
         N = cKDTree(f[["col", "row"]]).query_ball_point(f[["col", "row"]], r / 250)
@@ -53,8 +53,8 @@ def small_days(lo=1500):
     s = pd.read_csv(OUT + "outage_timeline.csv"); s["d"] = pd.to_datetime(s.t, unit="s", utc=True).dt.tz_convert("America/Los_Angeles").dt.normalize(); m = s.groupby("d").kc_customers.max(); m = m[(m >= lo) & (m.index < pd.Timestamp("2025-10-01", tz="America/Los_Angeles")) & (m.index > pd.Timestamp("2021-09-01", tz="America/Los_Angeles"))]
     d = pd.DataFrame(dict(start=m.index, end=m.index + pd.Timedelta("24h"), peak=m.values)); E = events(); keep = [not ((E.start < r.end) & (E.end > r.start)).any() for r in d.itertuples()]; d = d[keep].reset_index(drop=True)
     d["storm"] = "day " + d.start.dt.strftime("%Y-%m-%d"); d["hidden"] = False; return d
-def build(extra=False):
-    f = static(); s = gpd.read_parquet(OUT + "all_shapes.parquet").sort_values("t0").reset_index(drop=True); E = events()
+def build(extra=False, dirs=("", "round2/", "round3/"), out=None):
+    f = static(dirs); s = gpd.read_parquet(OUT + "all_shapes.parquet").sort_values("t0").reset_index(drop=True); E = events()
     if extra: E = pd.concat([E.assign(big=True), small_days().assign(big=False)]).sort_values('start', key=lambda c: pd.to_datetime(c, utc=True)).reset_index(drop=True)
     else: E['big'] = True
     s = s[~s.cause.str.contains("scheduled|programad|planned", case=False, na=False)].reset_index(drop=True)   # planned work is not a storm outage
@@ -94,7 +94,7 @@ def build(extra=False):
         l = e.start.tz_convert("America/Los_Angeles"); X["month_sin"], X["month_cos"] = np.sin(2 * np.pi * l.day_of_year / 365), np.cos(2 * np.pi * l.day_of_year / 365)
         if not extra or not e.big: rows.append(pd.concat([f.drop(columns="geometry").reset_index(drop=True), X.reset_index(drop=True)] + [W], axis=1).assign(storm=e.storm, hidden_storm=e.hidden, lost_power=y).astype({c: "float32" for c in list(X) + list(W)}))
         if e.big: past.append((y.astype(float), np.log(e.peak / 4000), m))
-    t = pd.concat(rows, ignore_index=True); t.to_parquet(OUT + ("table_days.parquet" if extra else "table.parquet")); return t
+    t = pd.concat(rows, ignore_index=True); t.to_parquet(out or OUT + ("table_days.parquet" if extra else "table.parquet")); return t
 if __name__ == "__main__":
     from config import HIDDEN3
     import sys

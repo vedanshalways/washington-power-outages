@@ -15,6 +15,10 @@ FRESH_TEST = sorted(_r.Random(2026).sample(MORE_CITIES, 4))
 SOUTH_CITIES = ["Auburn", "Carnation", "Des Moines", "Duvall", "Enumclaw", "Federal Way", "Kent"]
 HIDDEN3 = sorted(_r.Random(2027).sample(SOUTH_CITIES, 4))
 FIRST_HIDDEN_STORM = "2025-10-01"          # every storm from here on is hidden
+# Round 4: the last PSE cities on the county map. Never used for training, only to test the finished AI.
+NEW_CITIES = ["Algona", "Clyde Hill", "Hunts Point", "Medina", "Pacific", "Renton", "Yarrow Point"]
+if os.environ.get("WP_ROUND") == "4":
+    CITIES, RAW, PROC = NEW_CITIES, RAW / "round4", PROC / "round4"
 if os.environ.get("WP_ROUND") == "3":
     CITIES, RAW, PROC = SOUTH_CITIES, RAW / "round3", PROC / "round3"
 if os.environ.get("WP_ROUND") == "2":      # same scripts, new cities, separate folders
