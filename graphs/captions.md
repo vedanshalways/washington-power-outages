@@ -3,3 +3,4 @@
 - `A11_snow_model_vs_measured.png`: Forecast made before the storm against snow people reported.
 - `A12_homes_and_roads_map.png`: Addresses (homes, businesses and other sites) and road length in each square.
 - `A13_raw_outage_map.png`: Squares at least half covered by a PSE outage shape at any time from Dec 20 noon to Dec 23, 1:10 AM. Sammamish 90%, Issaquah 57%, Bellevue 37%.
+- `B1_risk_map.png`: Guessed chance of losing power, each city predicted by a model trained on the other two. Made before scoring.
